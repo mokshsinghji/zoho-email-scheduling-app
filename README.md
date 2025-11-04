@@ -1,46 +1,66 @@
-# zoho-email-scheduling-app
+# Zoho Email Scheduling App
 
-A basic Go application for email scheduling with Zoho integration.
+A minimal Go HTTP server that lays the groundwork for a Zoho email scheduling integration. The project ships with a tiny `net/http` application that exposes a welcome page and a JSON health check, providing a simple starting point for future scheduling logic or webhook handling.
+
+## Features
+
+- Lightweight Go web server with no external dependencies
+- Friendly home page served at the root path (`/`)
+- JSON health check endpoint suitable for uptime monitoring (`/health`)
+- Ready-to-extend structure for adding Zoho-specific scheduling workflows
+
+## Project Structure
+
+```
+.
+├── go.mod      # Module definition
+├── main.go     # Application entry point and HTTP handlers
+└── README.md   # Project documentation (this file)
+```
 
 ## Prerequisites
 
-- Go 1.16 or higher
+- Go 1.21 or newer (any toolchain capable of building Go modules)
 
 ## Getting Started
 
-### Build the application
+Install dependencies (there are none beyond the Go standard library) and run the server directly:
+
+```bash
+# Run without building a binary
+go run ./...
+```
+
+To build a standalone binary:
 
 ```bash
 go build -o zoho-email-scheduling-app
-```
-
-### Run the application
-
-```bash
-go run main.go
-```
-
-Or run the built binary:
-
-```bash
 ./zoho-email-scheduling-app
 ```
 
-The server will start on port 8080.
+By default, the server listens on port `8080`.
 
-## Endpoints
+## API Endpoints
 
-- `GET /` - Home page
-- `GET /health` - Health check endpoint
+| Method | Path    | Description                               |
+|--------|---------|-------------------------------------------|
+| GET    | `/`     | Returns a welcome message for the service |
+| GET    | `/health` | Returns `{ "status": "healthy" }` to signal readiness |
 
-## Testing
-
-Test the application using curl:
+### Example Requests
 
 ```bash
 # Home endpoint
 curl http://localhost:8080/
 
-# Health check
+# Health check endpoint
 curl http://localhost:8080/health
 ```
+
+## Extending the Server
+
+The current implementation is intentionally small. To integrate with Zoho or implement actual scheduling logic, add new handlers inside `main.go` (or refactor into additional packages) and wire them up with the standard Go HTTP router.
+
+---
+
+Feel free to fork the repository and adapt it to match your own scheduling workflows or deployment environment.
